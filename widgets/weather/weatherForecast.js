@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import Pango from 'gi://Pango';
 import {
@@ -35,8 +35,8 @@ export function buildForecastLayout(layout, widgetData) {
     const uiElements = { hourlyActors: [] };
     const fontCss = buildFontCss(widgetData);
 
-    const topLayout = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true, y_expand: true });
-    const leftLayout = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
+    const topLayout = new St.BoxLayout({ vertical: false, x_expand: true, y_expand: true });
+    const leftLayout = new St.BoxLayout({ vertical: true, x_expand: true });
     uiElements.cityLabel = new St.Label({
         text: widgetData.location || LOCATION_UNAVAILABLE_TEXT,
     });
@@ -47,8 +47,8 @@ export function buildForecastLayout(layout, widgetData) {
     leftLayout.add_child(uiElements.tempLabel);
     topLayout.add_child(leftLayout);
 
-    const rightLayout = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_align: Clutter.ActorAlign.END });
-    const iconWrapper = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_align: Clutter.ActorAlign.END, x_expand: true });
+    const rightLayout = new St.BoxLayout({ vertical: true, x_align: Clutter.ActorAlign.END });
+    const iconWrapper = new St.BoxLayout({ vertical: false, x_align: Clutter.ActorAlign.END, x_expand: true });
     uiElements.conditionIcon = new St.Icon({
         icon_name: createFallbackIcon(),
     });
@@ -74,9 +74,9 @@ export function buildForecastLayout(layout, widgetData) {
     });
     layout.add_child(uiElements.divider);
 
-    const hourlyContainer = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
+    const hourlyContainer = new St.BoxLayout({ vertical: false, x_expand: true });
     for (let i = 0; i < HOURLY_FORECAST_COUNT; i++) {
-        const hourBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, x_align: Clutter.ActorAlign.CENTER });
+        const hourBox = new St.BoxLayout({ vertical: true, x_expand: true, x_align: Clutter.ActorAlign.CENTER });
         const timeLbl = new St.Label({
             text: '--',
         });
@@ -85,7 +85,7 @@ export function buildForecastLayout(layout, widgetData) {
         const icon = new St.Icon({
             icon_name: createFallbackIcon(),
         });
-        const hourlyIconWrapper = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_align: Clutter.ActorAlign.CENTER, x_expand: true });
+        const hourlyIconWrapper = new St.BoxLayout({ vertical: false, x_align: Clutter.ActorAlign.CENTER, x_expand: true });
         hourlyIconWrapper.add_child(icon);
 
         const tempLbl = new St.Label({

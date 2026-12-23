@@ -1,6 +1,6 @@
 import Clutter from 'gi://Clutter';
-import St from 'gi://St';
-import { ModalDialog } from 'resource:///org/gnome/shell/ui/modalDialog.js';
+import St from '../compat/st.js';
+import { ModalDialog } from '../compat/modalDialog.js';
 import { TEXT_OPACITY, TYPOGRAPHY_WEIGHT } from '../utils/typography.js';
 
 const TITLE_SIZE_PX = 18;
@@ -10,11 +10,10 @@ const ENTRY_PADDING_PX = 10;
 const ENTRY_RADIUS_PX = 8;
 const CONTENT_SPACING_PX = 14;
 
-// The shell's own theme variables, so the prompt matches what is around it.
+// Translucent greys and an inherited text colour, which suit light and dark themes alike.
 const ENTRY_STYLE = [
-    `background-color: -st-accent-bg-color;`,
-    `color: -st-foreground-color;`,
-    `border: 1px solid -st-accent-color;`,
+    'background-color: rgba(128, 128, 128, 0.2);',
+    'border: 1px solid rgba(128, 128, 128, 0.6);',
     `border-radius: ${ENTRY_RADIUS_PX}px;`,
     `padding: ${ENTRY_PADDING_PX}px;`,
     `width: ${ENTRY_WIDTH_PX}px;`,

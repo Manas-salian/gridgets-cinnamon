@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
@@ -109,7 +109,7 @@ export function createDayColumn({
     }
 
     const column = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: false,
         y_expand: true,
         x_align: Clutter.ActorAlign.FILL,
@@ -136,7 +136,7 @@ export function createDayColumn({
     // of the click target. Left unowned it belongs to no actor, and the press reaches
     // only the widget above, which is a drag handle and opens nothing.
     const eventAreaBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         // Reactive so the events are what opens the app, leaving the weekday and date
@@ -147,7 +147,7 @@ export function createDayColumn({
     // Packed from the top at their natural height. Only as many as fit are ever in the
     // actor tree, so nothing can be clipped and the wheel moves the window.
     const eventsBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: false,
     });
@@ -155,7 +155,7 @@ export function createDayColumn({
     // The "+N more" line is a footer, not another row in the list, so it never
     // competes with an event for one and leaves no dead space beneath it.
     const moreLineBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         y_align: Clutter.ActorAlign.END,
@@ -201,7 +201,7 @@ export function createDayColumn({
             });
             label.clutter_text.set_ellipsize(Pango.EllipsizeMode.END);
             const row = new St.BoxLayout({
-                orientation: Clutter.Orientation.HORIZONTAL,
+                vertical: false,
                 x_expand: true,
                 // No gap: the rule and the block are meant to read as one shape.
                 style: 'spacing: 0px;',

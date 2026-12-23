@@ -1,5 +1,8 @@
-import Gdk from 'gi://Gdk';
-import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import Gdk from 'gi://Gdk?version=4.0';
+import Adw from 'gi://Adw';
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import { loadSettings } from './compat/settings.js';
 import { buildAppearancePage } from './prefs/appearancePage.js';
 import { buildWidgetsPage } from './prefs/widgetsPage.js';
 import { buildGlobalSettingsPage } from './prefs/globalSettingsPage.js';
@@ -30,38 +33,52 @@ function fitWindowToMonitor() {
     };
 }
 
-export default class GridgetsPreferences extends ExtensionPreferences {
-    fillPreferencesWindow(window) {
-        const { width, height, smallScreen } = fitWindowToMonitor();
-        // AdwPreferencesWindow is a breakpoint window: it has NO minimum size
-        // of its own, and libadwaita requires width/height-request to be set
-        // explicitly (they define the smallest supported size). Without them,
-        // Adwaita logs "exceeds AdwBreakpointBin width" on every resize pass.
-        const reqWidth = Math.min(width, 800);
-        const reqHeight = Math.min(height, 600);
-        window.width_request = reqWidth;
-        window.height_request = reqHeight;
-        window.set_default_size(width, height);
-        // On small screens (e.g. nested-shell testing) a fixed-size window is
-        // cramped or overflows; fill the monitor instead.
-        if (smallScreen)
-            window.maximize();
-        window.set_search_enabled(false);
+function fillPreferencesWindow(window, settings, extensionPath) {
+    const { width, height, smallScreen } = fitWindowToMonitor();
+    // AdwPreferencesWindow is a breakpoint window: it has NO minimum size
+    // of its own, and libadwaita requires width/height-request to be set
+    // explicitly (they define the smallest supported size). Without them,
+    // Adwaita logs "exceeds AdwBreakpointBin width" on every resize pass.
+    const reqWidth = Math.min(width, 800);
+    const reqHeight = Math.min(height, 600);
+    window.width_request = reqWidth;
+    window.height_request = reqHeight;
+    window.set_default_size(width, height);
+    // On small screens (e.g. nested-shell testing) a fixed-size window is
+    // cramped or overflows; fill the monitor instead.
+    if (smallScreen)
+        window.maximize();
+    window.set_search_enabled(false);
 
-        const settings = this.getSettings();
-        const extensionPath = this.path;
+    const pages = [
+        buildWidgetsPage(window, settings, extensionPath),
+        buildAppearancePage(settings),
+        buildGlobalSettingsPage(settings),
+        buildRegionPage(settings),
+        buildInsightsPage(settings),
+        buildShortcutsPage(settings),
+    ];
 
-        const pages = [
-            buildWidgetsPage(window, settings, extensionPath),
-            buildAppearancePage(settings),
-            buildGlobalSettingsPage(settings),
-            buildRegionPage(settings),
-            buildInsightsPage(settings),
-            buildShortcutsPage(settings),
-        ];
-
-        for (const page of pages) {
-            window.add(page);
-        }
+    for (const page of pages) {
+        window.add(page);
     }
 }
+
+const extensionPath = GLib.path_get_dirname(GLib.filename_from_uri(import.meta.url)[0]);
+const settings = loadSettings(extensionPath);
+
+// A single instance: opening the preferences again raises the window already up, which
+// follows the widget to edit through the settings.
+const application = new Adw.Application({
+    application_id: 'io.github.rebatnaath.Gridgets',
+    flags: Gio.ApplicationFlags.DEFAULT_FLAGS,
+});
+application.connect('activate', () => {
+    let window = application.active_window;
+    if (!window) {
+        window = new Adw.PreferencesWindow({ application, title: 'Gridgets' });
+        fillPreferencesWindow(window, settings, extensionPath);
+    }
+    window.present();
+});
+application.run([]);

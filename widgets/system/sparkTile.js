@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import {
     resolveChildCornerRadius,
@@ -45,13 +45,13 @@ function createSparklineTile({
     drawSamples,
 }) {
     const tile = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
 
     const valueRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: Clutter.ActorAlign.START,
         style: `spacing: ${rowSpacingPx}px;`,
     });

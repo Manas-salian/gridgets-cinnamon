@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import Clutter from 'gi://Clutter';
@@ -126,14 +126,14 @@ export function createGithubWeekNode(config, width, height, xPosition, yPosition
     const client = createGithubClient(state.cancellable);
 
     const mainBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
     container.add_child(mainBox);
 
     const headerRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: Clutter.ActorAlign.FILL,
     });
     mainBox.add_child(headerRow);
@@ -170,7 +170,7 @@ export function createGithubWeekNode(config, width, height, xPosition, yPosition
     headerRow.add_child(totalPill);
 
     const barsRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
     });
@@ -184,7 +184,7 @@ export function createGithubWeekNode(config, width, height, xPosition, yPosition
         const spacer = new St.Widget({ y_expand: true });
         const dayLabel = new St.Label({ text: name, x_align: Clutter.ActorAlign.CENTER });
         const column = new St.BoxLayout({
-            orientation: Clutter.Orientation.VERTICAL,
+            vertical: true,
             x_expand: true,
             x_align: Clutter.ActorAlign.FILL,
         });
@@ -203,7 +203,7 @@ export function createGithubWeekNode(config, width, height, xPosition, yPosition
     mainBox.add_child(divider);
 
     const summaryRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: Clutter.ActorAlign.FILL,
     });
     mainBox.add_child(summaryRow);
@@ -212,7 +212,7 @@ export function createGithubWeekNode(config, width, height, xPosition, yPosition
         const value = new St.Label({ text: '', x_align: Clutter.ActorAlign.START });
         const captionLabel = new St.Label({ text: caption, x_align: Clutter.ActorAlign.START });
         const column = new St.BoxLayout({
-            orientation: Clutter.Orientation.VERTICAL,
+            vertical: true,
             x_align: Clutter.ActorAlign.START,
         });
         column.add_child(value);
@@ -501,7 +501,7 @@ export function createGithubWeekNode(config, width, height, xPosition, yPosition
             + `width: ${px(AVATAR_SIZE_PX)}px; height: ${px(AVATAR_SIZE_PX)}px;`
             + (avatarImageUri
                 ? ` background-image: url("${avatarImageUri}");`
-                    + ' background-size: cover; background-position: center;'
+                    + ' background-size: cover;'
                 : '');
         usernameLabel.style = `${fontCss}font-size: ${px(USERNAME_FONT_SIZE_PX)}px;`
             + `font-weight: ${TYPOGRAPHY_WEIGHT.semibold}; color: ${textColor}; margin-left: ${px(10)}px;`;

@@ -1,8 +1,8 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
-import Gdk from 'gi://Gdk?version=4.0';
+import Gdk from 'gi://Gdk?version=3.0';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import { buildBaseWidgetStyle, resolveWidgetCornerRadius, CAIRO_OPERATOR_CLEAR, CAIRO_OPERATOR_OVER } from '../../utils/widgetUtils.js';
 import { WidgetActor, connectTimerCleanup, registerWidgetCleanup, scheduleDeferredUpdate, traceRoundedRect } from '../../shell/widgetUIUtils.js';

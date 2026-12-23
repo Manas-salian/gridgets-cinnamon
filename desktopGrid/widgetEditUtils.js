@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../compat/st.js';
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
 import {
@@ -8,6 +8,8 @@ import {
     COLUMNS_COUNT,
 } from '../utils/widgetUtils.js';
 import { settleAfterResize } from '../utils/resizeSettle.js';
+import { trackInput } from '../compat/main.js';
+import { lowerDragShield, raiseDragShield } from '../compat/dragShield.js';
 import { BUTTON_PRIMARY } from './constants.js';
 import { isActorDestroyed } from '../utils/actorLifecycle.js';
 import { registerWidgetCleanup } from '../shell/widgetUIUtils.js';
@@ -114,6 +116,7 @@ export function toggleWidgetResizeHandle(
     const cleanupResizeHandlers = () => {
         if (resizeMotionId) { global.stage.disconnect(resizeMotionId); resizeMotionId = 0; }
         if (resizeReleaseId) { global.stage.disconnect(resizeReleaseId); resizeReleaseId = 0; }
+        lowerDragShield();
     };
 
     // A grid rebuild can destroy the handle at any moment, mid-resize included. Everything
@@ -170,6 +173,7 @@ export function toggleWidgetResizeHandle(
     overlay.connect('button-press-event', (_actor, event) => {
         if (event.get_button() === BUTTON_PRIMARY) {
             cleanupResizeHandlers();
+            raiseDragShield();
             isResizing = true;
             widgetNode.isResizing = true;
             widgetNode.gridOverlayCallback(true);
@@ -221,5 +225,6 @@ export function toggleWidgetResizeHandle(
 
     widgetNode.actionOverlay = overlay;
     placementHost.add_child(overlay);
+    trackInput(overlay);
     updateHandlePlacement();
 }

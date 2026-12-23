@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
@@ -289,7 +289,6 @@ function trackWidgetSize(actor, widgetNode) {
 
 export function createBackgroundImageActor(widgetNode) {
     return trackWidgetSize(watchActorLifecycle(new St.Widget({
-        style: '',
         x: 0,
         y: 0,
         width: widgetNode.width,
@@ -299,7 +298,7 @@ export function createBackgroundImageActor(widgetNode) {
 
 export function createMainLayout(widgetNode) {
     return trackWidgetSize(watchActorLifecycle(new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         style: `padding: ${LAYOUT_PADDING_PX}px;`,
@@ -439,7 +438,6 @@ function updateWidgetStyle(widgetNode, bgImageActor, widgetData, assets, isDynam
         bgImageActor.style = `
             background-image: url("${assets.bgImagePath}");
             background-size: cover;
-            background-position: center;
             border-radius: ${borderRadius}px;
         `;
         bgImageActor.show();

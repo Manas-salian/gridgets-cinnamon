@@ -1,6 +1,6 @@
-import St from 'gi://St';
+import St from '../compat/st.js';
 import Gio from 'gi://Gio';
-import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import * as PopupMenu from '../compat/popupMenu.js';
 import { toggleWidgetResizeHandle } from './widgetEditUtils.js';
 import { onWidgetResized, onWidgetDeleted } from './dragDrop.js';
 import { applySizePreset, applyWidgetGenre, pickWidgetSource } from './widgetActions.js';
@@ -148,7 +148,7 @@ function openDesktopIconMenu(grid, menu, node, widgetData) {
         // A folder only. A file has no folder of its own, so there is nowhere better to
         // open the console than where the file already is.
         if (isDirectory) {
-            const consoleItem = new PopupMenu.PopupMenuItem('Open in Console');
+            const consoleItem = new PopupMenu.PopupMenuItem('Open in Terminal');
             consoleItem.connect('activate', () => launchTerminalFor(file));
             menu.addMenuItem(consoleItem);
         }
@@ -181,7 +181,7 @@ export function openWidgetContextMenu(grid, event, node, widgetData) {
     // An icon has no settings, genre or size, so it gets its own menu.
     if (isDesktopIcon(widgetData)) {
         openDesktopIconMenu(grid, menu, node, widgetData);
-        presentMenu(menu);
+        presentMenu(grid, menu);
         return;
     }
 
@@ -190,7 +190,7 @@ export function openWidgetContextMenu(grid, event, node, widgetData) {
         for (const genre of TOP_STORY_GENRE_NAMES) {
             const item = new PopupMenu.PopupMenuItem(TOP_STORY_GENRE_LABELS[genre] || genre);
             if ((widgetData.genre || DEFAULT_TOP_STORY_GENRE) === genre)
-                item.add_style_class_name('selected');
+                item.setShowDot(true);
             item.connect('activate', () => applyWidgetGenre(grid, widgetData.id, genre));
             genreMenu.menu.addMenuItem(item);
         }
@@ -239,11 +239,16 @@ export function openWidgetContextMenu(grid, event, node, widgetData) {
     configItem.connect('activate', () => openPreferences(grid, widgetData.id));
     menu.addMenuItem(configItem);
 
+    // Nemo owns the empty desktop's menu while it draws icons, so this may be the only one.
+    const prefsItem = new PopupMenu.PopupMenuItem('Gridgets Preferences...');
+    prefsItem.connect('activate', () => openPreferences(grid));
+    menu.addMenuItem(prefsItem);
+
     const deleteItem = new PopupMenu.PopupMenuItem('Delete Widget');
     deleteItem.connect('activate', () => onWidgetDeleted(grid, widgetData.id));
     menu.addMenuItem(deleteItem);
 
-    presentMenu(menu);
+    presentMenu(grid, menu);
 }
 
 export function openContextMenu(grid, event) {
@@ -284,14 +289,14 @@ export function openContextMenu(grid, event) {
     }
 
     const bgItem = new PopupMenu.PopupMenuItem('Change Background...');
-    bgItem.connect('activate', () => launchSettingsPanel('background'));
+    bgItem.connect('activate', () => launchSettingsPanel('backgrounds'));
     menu.addMenuItem(bgItem);
 
     const displayItem = new PopupMenu.PopupMenuItem('Display Settings');
     displayItem.connect('activate', () => launchSettingsPanel('display'));
     menu.addMenuItem(displayItem);
 
-    const settingsItem = new PopupMenu.PopupMenuItem('GNOME Settings');
+    const settingsItem = new PopupMenu.PopupMenuItem('System Settings');
     settingsItem.connect('activate', () => launchSettingsPanel());
     menu.addMenuItem(settingsItem);
 
@@ -308,5 +313,5 @@ export function openContextMenu(grid, event) {
     });
     menu.addMenuItem(toggleLinesItem);
 
-    presentMenu(menu);
+    presentMenu(grid, menu);
 }

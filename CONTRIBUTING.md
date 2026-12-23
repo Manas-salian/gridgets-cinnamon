@@ -6,7 +6,7 @@ Thank you for your interest in contributing to Gridgets. This guide covers how t
 
 **Please use the provided templates when opening issues.** They ensure we get the information needed to investigate quickly.
 
-- **Bug Reports:** Use the [Bug Report template](.github/ISSUE_TEMPLATE/bug_report.yml) — it requires GNOME Shell version and installation method (see README).
+- **Bug Reports:** Use the [Bug Report template](.github/ISSUE_TEMPLATE/bug_report.yml) — it requires Cinnamon version and installation method (see README).
 - **Feature Requests:** Use the [Feature Request template](.github/ISSUE_TEMPLATE/feature_request.yml).
 
 Issues that don't follow the template may not be investigated unless the severity is critical. General questions don't require a template.
@@ -21,13 +21,13 @@ If you experience unacceptable behavior, report it by opening an issue or contac
 
 Before reporting a bug, please:
 
-- Search the [issue tracker](https://github.com/rebatnaath/gridgets/issues) for an existing report.
-- Include the GNOME Shell version and your desktop environment (Wayland or X11).
+- Search the [issue tracker](https://github.com/Manas-salian/gridgets-cinnamon/issues) for an existing report.
+- Include the Cinnamon version and your desktop environment (Wayland or X11).
 - Describe the expected behavior and the actual behavior.
-- Include any relevant errors from the GNOME Shell log, for example:
+- Include any relevant errors from the Cinnamon log, for example:
 
 ```bash
-journalctl /usr/bin/gnome-shell -f
+tail -f ~/.xsession-errors   # or: journalctl --user -f /usr/bin/cinnamon
 ```
 
 ## Requesting features
@@ -44,7 +44,7 @@ Fork this repository, then create a new branch for your changes:
 git checkout -b feature/my-feature
 ```
 
-Keep branches focused on a single change, and base them on the latest `main`.
+Keep branches focused on a single change, and base them on the latest `cinnamon`.
 
 ### 2. Make changes
 
@@ -60,7 +60,7 @@ git push -u origin feature/my-feature
 
 ### 4. Open a pull request
 
-Open a pull request from your branch to `main`, describing the change, the motivation, and any testing you performed.
+Open a pull request from your branch to `cinnamon`, describing the change, the motivation, and any testing you performed.
 
 ## Widget thumbnails
 
@@ -73,7 +73,7 @@ The store and the showcase use an SVG preview for each widget. A few widgets sti
 
 ## Coding conventions
 
-- Write in standard ECMAScript (ES modules). The extension runs in the GJS runtime used by GNOME Shell.
+- Write in standard ECMAScript (ES modules). The extension runs in the GJS runtime used by Cinnamon.
 - Keep functions small and focused, and use descriptive names.
 - Prefer explicit ownership over defensive checks:
   - Do not wrap `destroy()`, `disconnect()`, or `GLib.source_remove()` in unnecessary `try/catch`.

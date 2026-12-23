@@ -1,6 +1,6 @@
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
-import Shell from 'gi://Shell';
+import Cinnamon from 'gi://Cinnamon';
 import { DESKTOP_APP_KEY, getGridgetsDataDir, loadJsonFromFileAsync, saveJsonToFile, saveJsonToFileSync, todayDateString, toDateString } from './widgetUtils.js';
 export { DESKTOP_APP_KEY } from './widgetUtils.js';
 
@@ -246,7 +246,7 @@ export const screenTimeEngine = {
     _resolveFocusedKey() {
         const focusedWindow = global.display.focus_window;
         if (!focusedWindow) return null;
-        const app = Shell.WindowTracker.get_default().get_window_app(focusedWindow);
+        const app = Cinnamon.WindowTracker.get_default().get_window_app(focusedWindow);
         if (!app) return null;
         return app.get_id() || app.get_name() || null;
     },

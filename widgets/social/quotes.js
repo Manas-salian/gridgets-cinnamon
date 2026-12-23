@@ -1,5 +1,5 @@
 import Gio from 'gi://Gio';
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import Pango from 'gi://Pango';
@@ -37,7 +37,7 @@ export function createQuotesNode(config, width, height, xPosition, yPosition) {
         + `font-weight: ${TYPOGRAPHY_WEIGHT.regular}; padding-right: ${px(QUOTE_SIDE_PADDING_PX)}px;`;
 
     const outerBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         style: `padding: ${px(OUTER_PADDING_PX)}px;`,

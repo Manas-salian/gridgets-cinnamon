@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import Pango from 'gi://Pango';
@@ -142,7 +142,7 @@ function buildWorldClockUI(layoutBox, fontCss, metrics, cities, surfaces) {
     };
 
     const mainContainer = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         style: `padding: ${metrics.padding}px; spacing: ${metrics.rowGap}px;`,
@@ -164,7 +164,7 @@ function buildWorldClockUI(layoutBox, fontCss, metrics, cities, surfaces) {
         });
 
         const textBox = new St.BoxLayout({
-            orientation: Clutter.Orientation.VERTICAL,
+            vertical: true,
             x_expand: true,
             y_align: Clutter.ActorAlign.CENTER,
             style: `spacing: ${metrics.merGap}px;`,
@@ -188,7 +188,7 @@ function buildWorldClockUI(layoutBox, fontCss, metrics, cities, surfaces) {
         const minuteLabel = new St.Label({ text: '00' });
         const ampmLabel = new St.Label({ text: '' });
         const timeBox = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             x_align: Clutter.ActorAlign.END,
             y_align: Clutter.ActorAlign.CENTER,
         });
@@ -198,7 +198,7 @@ function buildWorldClockUI(layoutBox, fontCss, metrics, cities, surfaces) {
         timeBox.add_child(ampmLabel);
 
         const rowBox = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             x_expand: true,
         });
         rowBox.add_child(badge);

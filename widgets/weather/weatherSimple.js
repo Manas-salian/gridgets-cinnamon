@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import { attachResponsiveScaler } from '../../shell/widgetUIUtils.js';
 import { buildFontCss, WEATHER_LOADING_TEXT, buildWeatherTextStyle, initialScaleFor, WEATHER_SUBTLE_OPACITY } from './weatherCommon.js';
@@ -17,7 +17,7 @@ export function buildSimpleLayout(layout, widgetData = null) {
     // Every style is written by applyLayout, which builds its own fontCss.
 
     const simpleBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         x_align: Clutter.ActorAlign.CENTER,

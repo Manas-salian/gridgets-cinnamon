@@ -3,7 +3,7 @@
  * overlay shown while a widget is being dragged or resized. Also holds the registry of live
  * grids, since the overlay is raised and lowered across all of them at once.
  */
-import St from 'gi://St';
+import St from '../compat/st.js';
 import {
     GRID_GAP_PX,
     CAIRO_OPERATOR_CLEAR,

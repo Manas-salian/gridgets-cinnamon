@@ -86,7 +86,7 @@ export function buildShortcutsPage(settings) {
 
     const group = new Adw.PreferencesGroup({
         title: 'Desktop Icons',
-        description: 'These are only active while a desktop icon is selected. With nothing selected, GNOME '
+        description: 'These are only active while a desktop icon is selected. With nothing selected, Cinnamon '
             + 'keeps these keys for other windows.',
     });
     for (const shortcut of DESKTOP_ICON_SHORTCUTS)

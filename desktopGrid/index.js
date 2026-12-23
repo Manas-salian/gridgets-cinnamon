@@ -1,7 +1,8 @@
-import St from 'gi://St';
+import St from '../compat/st.js';
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
 import Gio from 'gi://Gio';
+import * as Main from '../compat/main.js';
 import { COLUMNS_COUNT, readGlobalSettings, parseCssColor } from '../utils/widgetUtils.js';
 import { clearIconSelection, selectIcon, setIconHovered } from '../desktopIcons/desktopIconWidget.js';
 import {
@@ -10,7 +11,7 @@ import {
     BUTTON_PRIMARY,
     BUTTON_SECONDARY,
 } from './constants.js';
-import { getPanelHeight, getTargetMonitor } from './helpers.js';
+import { getTargetMonitor } from './helpers.js';
 import { applyGridLayout } from './layout.js';
 import { applyWidgetChanges, rebuildGrid } from './widgetSync.js';
 import {
@@ -37,6 +38,10 @@ export const DesktopGrid = GObject.registerClass(
                 width: DEFAULT_STAGE_WIDTH,
                 height: DEFAULT_STAGE_HEIGHT,
             });
+
+            // Cinnamon expects a desklet behind every actor in its layer and sets this flag
+            // on each one when the user locks desklets.
+            this._delegate = { _draggable: { inhibit: false } };
 
             this.extensionPath = extensionPath;
             this.settings = settings;
@@ -166,20 +171,26 @@ export const DesktopGrid = GObject.registerClass(
 
         _updateStageSize() {
             const target = getTargetMonitor(this.targetMonitorIndex, this.settings);
-            const panelHeight = getPanelHeight();
-
             if (target) {
-                const primaryIdx = global.display.get_primary_monitor();
-                const topOffset = (target.index === primaryIdx) ? panelHeight : 0;
-                this.set_position(target.geom.x, target.geom.y + topOffset);
-                this.set_size(target.geom.width, target.geom.height - topOffset);
-            } else {
-                this.set_position(0, panelHeight);
-                this.set_size(
-                    global.stage.width || DEFAULT_STAGE_WIDTH,
-                    (global.stage.height || DEFAULT_STAGE_HEIGHT) - panelHeight
-                );
+                this.set_position(target.geom.x, target.geom.y);
+                this.set_size(target.geom.width, target.geom.height);
+                return;
             }
+
+            // Spanning every monitor: from the first work area's corner to the last one's.
+            const areas = Main.layoutManager.monitors.map((_monitor, index) => Main.getWorkArea(index));
+            if (areas.length === 0) {
+                this.set_position(0, 0);
+                this.set_size(global.stage.width || DEFAULT_STAGE_WIDTH, global.stage.height || DEFAULT_STAGE_HEIGHT);
+                return;
+            }
+            const left = Math.min(...areas.map(area => area.x));
+            const top = Math.min(...areas.map(area => area.y));
+            this.set_position(left, top);
+            this.set_size(
+                Math.max(...areas.map(area => area.x + area.width)) - left,
+                Math.max(...areas.map(area => area.y + area.height)) - top
+            );
         }
 
         _syncGridLines() {

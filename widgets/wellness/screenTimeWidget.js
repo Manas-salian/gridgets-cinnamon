@@ -1,4 +1,5 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
+import { launchPreferences } from '../../compat/preferences.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import {
@@ -19,7 +20,7 @@ import { screenTimeEngine } from '../../utils/screenTimeEngine.js';
 import { isActorDestroyed } from '../../utils/actorLifecycle.js';
 import { resolveDesktopAppInfo } from '../../shell/appResolution.js';
 import { toDateString } from '../../utils/moodStore.js';
-import { connectShortClick, launchApplication } from '../../utils/widgetInteractions.js';
+import { connectShortClick } from '../../utils/widgetInteractions.js';
 import { TYPOGRAPHY_SIZE, TYPOGRAPHY_WEIGHT, TEXT_OPACITY, GRAPHICS_OPACITY, clampWidgetScale, createWidgetMetrics } from '../../utils/typography.js';
 
 const REF_WIDTH = 360;
@@ -98,7 +99,7 @@ export function createScreenTimeNode(config, width, height, xPosition, yPosition
     const borderRadius = resolveWidgetCornerRadius(config);
     const accentHex = resolveAccentColor(config);
     const container = createWidgetContainer(config, width, height, xPosition, yPosition);
-    connectShortClick(container, () => launchApplication('gnome-control-center wellbeing'));
+    connectShortClick(container, () => launchPreferences(config.extensionPath));
 
     const state = {
         selectedDate: null,
@@ -110,27 +111,27 @@ export function createScreenTimeNode(config, width, height, xPosition, yPosition
     };
 
     const splitBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
     });
     container.add_child(splitBox);
 
     const leftPanel = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         y_expand: true,
         style: `background-color: ${backgroundColor}; border-radius: ${borderRadius}px 0 0 ${borderRadius}px;`,
     });
     splitBox.add_child(leftPanel);
 
     const rightPanel = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         y_expand: true,
         style: `background-color: ${card}; border-radius: 0 ${borderRadius}px ${borderRadius}px 0;`,
     });
     splitBox.add_child(rightPanel);
 
-    const headerBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
+    const headerBox = new St.BoxLayout({ vertical: false });
     leftPanel.add_child(headerBox);
 
     const totalTimeLabel = new St.Label({
@@ -142,7 +143,7 @@ export function createScreenTimeNode(config, width, height, xPosition, yPosition
     headerBox.add_child(totalTimeLabel);
 
     const controlsColumn = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_align: Clutter.ActorAlign.END,
         style: `spacing: ${CONTROLS_COLUMN_SPACING_PX}px;`,
     });
@@ -211,7 +212,7 @@ export function createScreenTimeNode(config, width, height, xPosition, yPosition
         // these, so a constructor copy would be the unscaled version and never paint.
     }));
     const yAxisBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_align: Clutter.ActorAlign.END,
     });
     yAxisLabels.forEach(label => yAxisBox.add_child(label));
@@ -224,13 +225,13 @@ export function createScreenTimeNode(config, width, height, xPosition, yPosition
         x_align: xAxisAlignments[index],
     }));
     const xAxisBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
     });
     xAxisLabels.forEach(label => xAxisBox.add_child(label));
     chartWrap.add_child(xAxisBox);
 
     const appRowsBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         x_align: Clutter.ActorAlign.CENTER,
@@ -329,7 +330,7 @@ export function createScreenTimeNode(config, width, height, xPosition, yPosition
 
     function buildAppRow(app, scale) {
         const row = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             x_align: Clutter.ActorAlign.FILL,
             style: `spacing: ${APP_ROW_ITEM_SPACING_PX}px;`,
         });

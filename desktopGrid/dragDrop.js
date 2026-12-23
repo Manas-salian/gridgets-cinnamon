@@ -1,5 +1,5 @@
 import Clutter from 'gi://Clutter';
-import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as Main from '../compat/main.js';
 import {
     COLUMNS_COUNT,
     GRID_MARGIN_PX,
@@ -11,8 +11,9 @@ import {
     deleteCacheFile
 } from '../utils/widgetUtils.js';
 import { getWidgetCacheFolder } from '../utils/widgetRegistry.js';
-import { getPanelHeight, getEffectiveMonitorIndex } from './helpers.js';
+import { getEffectiveMonitorIndex } from './helpers.js';
 import { detachNode, getOtherWidgets, repositionNode, resolveActiveWidgets, saveLocalWidgets } from './layout.js';
+import { lowerDragShield, raiseDragShield } from '../compat/dragShield.js';
 import { toggleAllGridOverlays } from './overlays.js';
 import { registerWidgetCleanup } from '../shell/widgetUIUtils.js';
 import { deleteLastGoodCache } from '../utils/lastGoodCache.js';
@@ -26,6 +27,7 @@ function endDrag(state, grid, node, widgetData) {
     disconnectStageHandlers(state);
     if (state.isDragging) {
         state.isDragging = false;
+        lowerDragShield();
 
         const widgets = getWidgets(grid.settings);
         const targetWidget = widgets.find(w => w.id === widgetData.id);
@@ -65,16 +67,16 @@ function endDrag(state, grid, node, widgetData) {
                 const targetMonitor = monitors[targetMonitorIndex];
                 const primaryMon = Main.layoutManager.primaryMonitor;
                 const isPrimary = primaryMon ? (targetMonitor === primaryMon) : (targetMonitorIndex === 0);
-                const topOffset = isPrimary ? getPanelHeight() : 0;
+                const targetArea = Main.getWorkArea(targetMonitorIndex);
 
-                const localX = widgetStageX - targetMonitor.x;
-                const localY = widgetStageY - (targetMonitor.y + topOffset);
+                const localX = widgetStageX - targetArea.x;
+                const localY = widgetStageY - targetArea.y;
 
                 const otherWidgetsOnTargetMon = getOtherWidgets(grid, rendered, widgetData.id, targetMonitorIndex);
 
                 const gridCols = COLUMNS_COUNT;
 
-                const { cellTotalWidth, cellTotalHeight, gridRows } = calculateGridDimensions(targetMonitor.width, targetMonitor.height - topOffset, gridCols);
+                const { cellTotalWidth, cellTotalHeight, gridRows } = calculateGridDimensions(targetArea.width, targetArea.height, gridCols);
 
                 const targetCol = Math.max(0, Math.min(gridCols - targetWidget.width, Math.round((localX - GRID_MARGIN_PX) / cellTotalWidth)));
                 const targetRow = Math.max(0, Math.min(gridRows - targetWidget.height, Math.round((localY - GRID_MARGIN_PX) / cellTotalHeight)));
@@ -182,6 +184,7 @@ export function attachDragHandlers(grid, node, widgetData, openContextMenu) {
 
                 if (!state.isDragging && (Math.abs(dx) > DRAG_MOTION_THRESHOLD_PX || Math.abs(dy) > DRAG_MOTION_THRESHOLD_PX)) {
                     state.isDragging = true;
+                    raiseDragShield();
                 }
 
                 if (state.isDragging) {
@@ -207,6 +210,10 @@ export function attachDragHandlers(grid, node, widgetData, openContextMenu) {
         const currentDrag = getActiveDrag(grid);
         if (currentDrag && currentDrag.state === state) setActiveDrag(grid, null);
         disconnectStageHandlers(state);
+        if (state.isDragging) {
+            state.isDragging = false;
+            lowerDragShield();
+        }
     });
 }
 

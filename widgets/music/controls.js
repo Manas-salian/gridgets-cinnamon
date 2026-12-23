@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import { resolveWidgetForegroundColor, resolveExplicitFontFamily, resolveWidgetSurfaces, resolveWidgetCornerRadius } from '../../utils/widgetUtils.js';
 import { attachButtonFeedback } from '../../shell/widgetUIUtils.js';
@@ -142,7 +142,7 @@ export function buildControlsColumn(config, state, initialScale = 1) {
     const { xAlign, yAlign } = resolveControlsAlignment(isLargeLayout);
 
     const controlsColumn = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: !isLargeLayout,
         // The small layout stretches full width, otherwise the rows inside
@@ -152,7 +152,7 @@ export function buildControlsColumn(config, state, initialScale = 1) {
     });
 
     const buttonRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: isLargeLayout ? Clutter.ActorAlign.CENTER : Clutter.ActorAlign.FILL,
         y_align: Clutter.ActorAlign.CENTER,
     });
@@ -223,7 +223,7 @@ export function buildControlsColumn(config, state, initialScale = 1) {
     });
 
     const progressRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_align: Clutter.ActorAlign.CENTER,
     });
@@ -238,7 +238,7 @@ export function buildControlsColumn(config, state, initialScale = 1) {
     controlsColumn.add_child(progressSpacer);
     controlsColumn.add_child(progressRow);
     const timerRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         style: `margin-top: ${px(BASE_TIMER_MARGIN_TOP)}px;`,
     });

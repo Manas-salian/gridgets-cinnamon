@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
@@ -46,7 +46,7 @@ export function createCalendarAgendaNode(config, width, height, xPosition, yPosi
     });
 
     const splitBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
     });
@@ -56,12 +56,12 @@ export function createCalendarAgendaNode(config, width, height, xPosition, yPosi
     // host takes presses, so the widget stays a drag handle and only the day column's
     // own event area opens the app.
     const dayPanelHost = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: false,
         y_expand: true,
     });
     const gridPanelHost = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: false,
         y_expand: true,
     });

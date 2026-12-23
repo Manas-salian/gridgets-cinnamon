@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import Clutter from 'gi://Clutter';
@@ -71,7 +71,7 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
     const client = createGithubClient(state.cancellable);
 
     const mainBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         style: `spacing: ${MAIN_BOX_SPACING_PX}px;`,
@@ -81,7 +81,7 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
     // Two columns: figures on the left, graph on the right. In one column the count and the
     // grid end up so far apart that neither reads as the other's caption.
     const columnsRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
         style: `spacing: ${px(COLUMNS_SPACING_PX)}px;`,
@@ -89,13 +89,13 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
     mainBox.add_child(columnsRow);
 
     const leftColumn = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_align: Clutter.ActorAlign.START,
     });
     columnsRow.add_child(leftColumn);
 
     const headerBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: Clutter.ActorAlign.FILL,
     });
     leftColumn.add_child(headerBox);
@@ -165,7 +165,7 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
         const name = new St.Label({ text: '', x_align: Clutter.ActorAlign.START });
         const value = new St.Label({ text: '', x_align: Clutter.ActorAlign.END });
         const row = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             x_align: Clutter.ActorAlign.FILL,
         });
         row.add_child(name);
@@ -176,14 +176,14 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
     });
 
     const rightColumn = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
     columnsRow.add_child(rightColumn);
 
     const matrixBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
     });
     rightColumn.add_child(matrixBox);
@@ -195,7 +195,7 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
     matrixBox.add_child(monthLabelsRow);
 
     const matrixBody = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         y_expand: true,
         style: `padding: ${px(3)}px 0;`,
     });
@@ -224,7 +224,7 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
     matrixBody.add_child(gridCanvas);
 
     const footerBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: Clutter.ActorAlign.FILL,
     });
 
@@ -239,7 +239,7 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
     // The bar chart sits under the grid rather than beside it: the two share a week axis, so
     // stacking them lets a bar be read against the column of days above it.
     const chartBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         style: `spacing: ${px(2)}px;`,
     });
@@ -253,7 +253,7 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
     rightColumn.add_child(footerBox);
 
     const chartCaptionRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: Clutter.ActorAlign.FILL,
     });
     const weeklyCaption = new St.Label({ text: 'Weekly total', x_align: Clutter.ActorAlign.START });
@@ -275,7 +275,7 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
             + `width: ${px(AVATAR_SIZE_PX)}px; height: ${px(AVATAR_SIZE_PX)}px;`
             + (avatarImageUri
                 ? ` background-image: url("${avatarImageUri}");`
-                    + ' background-size: cover; background-position: center;'
+                    + ' background-size: cover;'
                 : '');
         initialsLabel.style = `${fontCss}font-size: ${px(TYPOGRAPHY_SIZE.metadata)}px;`
             + `font-weight: ${TYPOGRAPHY_WEIGHT.regular}; color: ${textColor};`;
@@ -542,7 +542,7 @@ export function createGithubNode(config, width, height, xPosition, yPosition) {
         // grid, and counting them here is what kept the tail from spilling past the card.
         const outerWidth = width - px(CONTAINER_PADDING_H_PX) * 2;
         const reserved = px(LEFT_COLUMN_WIDTH_PX + COLUMNS_SPACING_PX);
-        const bodyWidth = matrixBody.width > 0 ? matrixBody.width : Math.max(size, outerWidth - reserved);
+        const bodyWidth = matrixBody.get_stage() && matrixBody.width > 0 ? matrixBody.width : Math.max(size, outerWidth - reserved);
         const availableWidth = Math.max(size, bodyWidth);
         const weeks = Math.max(MIN_CONTRIBUTION_WEEKS, Math.min(MAX_CONTRIBUTION_WEEKS, Math.floor((availableWidth + gap) / (size + gap))));
 

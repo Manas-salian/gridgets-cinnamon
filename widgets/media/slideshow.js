@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import { createAnimatedImageNode } from './gif.js';

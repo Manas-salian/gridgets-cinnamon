@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import Clutter from 'gi://Clutter';
@@ -310,14 +310,14 @@ export function createSunTimesNode(config, width, height, xPosition, yPosition, 
     const bgImageActor = createBackgroundImageActor(container);
     container.add_child(bgImageActor);
 
-    const column = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_expand: true });
+    const column = new St.BoxLayout({ vertical: true, x_expand: true, y_expand: true });
     container.add_child(column);
 
-    const topBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
+    const topBox = new St.BoxLayout({ vertical: true, x_expand: true });
     column.add_child(topBox);
 
     const headerRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         style: `spacing: ${HEADER_SPACING_PX}px;`,
     });
@@ -337,7 +337,7 @@ export function createSunTimesNode(config, width, height, xPosition, yPosition, 
     topBox.add_child(countdownLabel);
 
     const moonRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         style: `spacing: ${MOON_ROW_SPACING_PX}px;`,
     });
     const moonGlyph = new St.DrawingArea({
@@ -358,15 +358,15 @@ export function createSunTimesNode(config, width, height, xPosition, yPosition, 
     arcCanvas.connect('repaint', drawArcCanvas);
     arcSection.add_child(arcCanvas);
 
-    const footerBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_expand: true });
+    const footerBox = new St.BoxLayout({ vertical: true, x_expand: true, y_expand: true });
     footerBox.add_child(new St.Widget({ y_expand: true }));
-    const footerRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
+    const footerRow = new St.BoxLayout({ vertical: false, x_expand: true });
     const footerSunriseGroup = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         style: `spacing: ${FOOTER_ICON_SPACING_PX}px;`,
     });
     const footerSunsetGroup = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         style: `spacing: ${FOOTER_ICON_SPACING_PX}px;`,
     });
     const footerSunriseIcon = new St.Icon({ icon_name: 'daytime-sunrise-symbolic' });
@@ -515,7 +515,7 @@ export function createSunTimesNode(config, width, height, xPosition, yPosition, 
 
         if (isDynamicImage && assets.bgImagePath) {
             bgImageActor.style = `background-image: url("${assets.bgImagePath}");`
-                + ` background-size: cover; background-position: center;`
+                + ` background-size: cover;`
                 + ` border-radius: ${cornerRadius}px;`;
             bgImageActor.show();
         } else {

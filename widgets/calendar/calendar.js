@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import { resolveExplicitFontFamily, resolveWidgetBackgroundColor, resolveWidgetForegroundColor, resolveWidgetSurfaces, resolveWidgetCornerRadius } from '../../utils/widgetUtils.js';
@@ -30,7 +30,7 @@ export function createCalendarNode(config, width, height, xPosition, yPosition) 
     let scale = clampWidgetScale(Math.min(width / BASE_SCALE_SIZE, height / BASE_SCALE_SIZE));
 
     const outerBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -57,7 +57,7 @@ export function createCalendarNode(config, width, height, xPosition, yPosition) 
     });
 
     const contentBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         x_align: Clutter.ActorAlign.CENTER,

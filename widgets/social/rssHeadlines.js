@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import Pango from 'gi://Pango';
@@ -62,14 +62,14 @@ export function createRssHeadlinesNode(config, width, height, xPosition, yPositi
     let scale = clampWidgetScale(Math.min(width / REF_WIDTH_PX, height / REF_HEIGHT_PX));
 
     const mainBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
     container.add_child(mainBox);
 
     const titleBar = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: Clutter.ActorAlign.FILL,
     });
     const sourceLabel = new St.Label({ text: '', y_align: Clutter.ActorAlign.CENTER });
@@ -77,7 +77,7 @@ export function createRssHeadlinesNode(config, width, height, xPosition, yPositi
     mainBox.add_child(titleBar);
 
     const contentArea = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -97,7 +97,7 @@ export function createRssHeadlinesNode(config, width, height, xPosition, yPositi
     mainBox.add_child(emptyState.actor);
 
     const footerBar = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: Clutter.ActorAlign.FILL,
     });
     const timeLabel = new St.Label({ text: '', y_align: Clutter.ActorAlign.CENTER });
@@ -192,7 +192,7 @@ export function createRssHeadlinesNode(config, width, height, xPosition, yPositi
         } else if (direction === Clutter.ScrollDirection.UP || direction === Clutter.ScrollDirection.LEFT) {
             step = -1;
         } else if (direction === Clutter.ScrollDirection.SMOOTH) {
-            const [, , deltaY] = event.get_scroll_delta();
+            const [, deltaY] = event.get_scroll_delta();
             smoothScrollAccumulator += deltaY;
             if (Math.abs(smoothScrollAccumulator) >= 1) {
                 step = smoothScrollAccumulator > 0 ? 1 : -1;

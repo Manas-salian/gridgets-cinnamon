@@ -1,4 +1,4 @@
-# Gridgets - GNOME Shell Widgets
+# Gridgets - Cinnamon Desktop Widgets
 
 <!-- ![Gridgets Showcase](github/showcase.png) -->
 
@@ -6,24 +6,21 @@
 | ![](github/showcase1.png) | ![](github/showcase2.png) | 
 | :---: | :---: |
 
-Gridgets is a GNOME Shell extension that puts widgets on your desktop on a responsive
-grid. Add a clock, weather, notes, music, a system monitor or an image, then move, resize
-and style each one on its own. It runs on GNOME Shell 45 to 50.
+Gridgets is a Cinnamon extension that puts widgets on your desktop on a responsive grid.
+Add a clock, weather, notes, music, a system monitor or an image, then move, resize and
+style each one on its own. It is a port of the GNOME Shell extension of the same name, and
+is developed against Cinnamon 6.8 on Linux Mint, in both the X11 and the Wayland session.
 
 <!-- ## User Guide
 
 For a detailed walkthrough of all widgets, customization options, and desktop interactions, see the [User Guide](github/user-guide/README.md). -->
 
-> [!IMPORTANT]
-> **Looking for a Maintainer**
+> [!NOTE]
+> This is a fork of [rebatnaath/gridgets](https://github.com/rebatnaath/gridgets), which
+> designed and built the widgets for GNOME Shell. Use the original on GNOME: this version
+> runs only on Cinnamon. Like the original, the port was written with heavy LLM assistance.
 >
-> This project started as a personal project, but after noticing some interest from others, I decided to publish it on GitHub so anyone could use it.
->
-> To be transparent, development has been heavily LLM-assisted. I initially considered submitting it to [GNOME Extensions](https://extensions.gnome.org/), but given the growing burden that poorly maintained, LLM-generated projects can place on its maintainers, I've decided against it.
->
-> I'm currently focusing on other projects and personal commitments, so active development is on hold.
->
-> If anyone is interested in taking over maintenance or contributing as a co-maintainer, I'd be happy to hand it over. Feel free to open an issue or reach out!
+> Not tested yet: several monitors and HiDPI scaling. Reports are welcome.
 
 ## Features
 
@@ -39,30 +36,27 @@ Icons** draws your desktop folder on the grid alongside the widgets, so a file a
 shows up on the desktop.
 
 > [!IMPORTANT]
-> **DING and desktop icons**
+> **Nemo and desktop icons**
 >
-> DING draws its icons into its own layer, above the wallpaper and above the grid, and
-> that layer takes the desktop right-click menu. With DING enabled you cannot click a
-> widget to move or resize it, or open its own menu. The Gridgets settings still work, so
-> the grid runs underneath, just not to clicks.
+> Nemo draws the desktop icons on Cinnamon. While it does, the grid lets clicks on the
+> empty desktop through, so Nemo's icons and its right-click menu keep working. Reach the
+> Gridgets preferences by right-clicking a widget, or from **System Settings >
+> Extensions**. A widget covers any icon beneath it.
 >
-> Gridgets draws its desktop icons itself instead. Turn on **Show Desktop Icons** in the
-> **Desktop** group on the Global Settings page, and every file and folder in `~/Desktop`
-> appears on the grid, following the folder as you add and remove things. If that folder
-> does not exist yet, the extension asks to create it. Each icon is a 3x3 widget like any
-> other, so you can drag it, and the grid saves and rebuilds it. **Show Application
-> Launchers** adds entries from your application menu. Each icon takes a right-click menu
-> of its own: **Open**, **Open With…**, **Show in Files**, **Rename…**, **Move to
-> Trash**, and the rest.
+> Gridgets can draw the icons itself instead: turn Nemo's off in **System Settings >
+> Desktop**, then turn on **Show Desktop Icons** on the **Desktop** page of the Gridgets
+> preferences. Every file and folder in your desktop folder then sits on the grid like any
+> other widget, and right-clicking the empty desktop opens the Gridgets menu. **Show
+> Application Launchers** adds entries from your application menu.
 
 ## Widget Requirements
 
-Most widgets need nothing beyond GNOME Shell. A few read data from another application:
+Most widgets need nothing beyond Cinnamon. A few read data from another application:
 
 | Widget | Needs | If missing |
 | --- | --- | --- |
 | Weather, Solar Schedule | GNOME Weather | cannot be added |
-| World Clock | GNOME Clocks | can be added; picker reports if unreachable |
+| World Clock | a city saved in GNOME Weather or GNOME Clocks | no cities to pick from |
 | Calendar grid (event dots) | Evolution Data Server | adds fine, no events shown |
 
 A widget that cannot be added is greyed out in the store with a tooltip saying what to
@@ -81,140 +75,28 @@ Flatpak install is not found.
 
 ## Installation
 
-Option A installs a tagged release, which is the stable build. Options B and C install
-the current code from this repository, so they may have bugs a release does not.
-
-<details>
-<summary><b>Option A: From GitHub Releases</b> [stable release]</summary>
-
-1. Download the latest `.zip` from the
-   [Releases](https://github.com/rebatnaath/gridgets/releases) page.
-2. Install it:
+1. Install what the preferences window needs. It is a GTK 4 application, separate from
+   Cinnamon itself:
    ```bash
-   gnome-extensions install --force gridgets@rebatnaath.github.com.shell-extension.zip
+   sudo apt install gjs gir1.2-adw-1 libglib2.0-bin
    ```
-3. Restart GNOME Shell: log out and log back in.
-4. Enable the extension:
+2. Download the project and install the extension for your user:
    ```bash
-   gnome-extensions enable gridgets@rebatnaath.github.com
+   git clone https://github.com/Manas-salian/gridgets-cinnamon.git
+   cd gridgets-cinnamon
+   ./install.sh
    ```
+3. Open **System Settings > Extensions**, select **Gridgets** and press **+** to turn it on.
 
-</details>
+Run `./install.sh` again to update. Log out and back in afterwards, because Cinnamon keeps
+the old code loaded until then. Settings and widget data are kept.
 
-<details>
-<summary><b>Option B: Copy the files by hand</b> [latest code, may have bugs]</summary>
-
-1. Disable the extension and remove any previous installation:
-   ```bash
-   gnome-extensions disable gridgets@rebatnaath.github.com
-   rm -rf ~/.local/share/gnome-shell/extensions/gridgets@rebatnaath.github.com
-   ```
-   Disabling first stops GNOME Shell logging errors while the files are gone. Your
-   settings and widget data are unaffected, since they live in dconf and under
-   `~/.local/share/gridgets` rather than in the extension directory.
-2. Copy the extension files:
-   ```bash
-   mkdir -p ~/.local/share/gnome-shell/extensions/gridgets@rebatnaath.github.com
-   cp -r . ~/.local/share/gnome-shell/extensions/gridgets@rebatnaath.github.com
-   ```
-3. Compile the settings schema. `gschemas.compiled` is a build artifact and is not
-   committed, so a fresh clone has only the `.gschema.xml`. Without this step the
-   extension loads but every setting silently falls back to its default:
-   ```bash
-   glib-compile-schemas ~/.local/share/gnome-shell/extensions/gridgets@rebatnaath.github.com/schemas
-   ```
-4. Restart GNOME Shell: log out and log back in on Wayland, or press `Alt+F2` and then `r`
-   on X11.
-5. Enable:
-   ```bash
-   gnome-extensions enable gridgets@rebatnaath.github.com
-   ```
-
-</details>
-
-<details>
-<summary><b>Option C: Build a zip</b> [latest code, may have bugs]</summary>
-
-1. From the project directory:
-   ```bash
-   gnome-extensions pack \
-     --extra-source=assets \
-     --extra-source=desktopGrid \
-     --extra-source=shell \
-     --extra-source=schemas \
-     --extra-source=utils \
-     --extra-source=widgets \
-     --extra-source=prefs \
-     --force
-   ```
-2. Install:
-   ```bash
-   gnome-extensions install --force gridgets@rebatnaath.github.com.shell-extension.zip
-   ```
-3. Restart and enable:
-   ```bash
-   gnome-extensions enable gridgets@rebatnaath.github.com
-   ```
-
-</details>
-
-## NixOS
-
-Gridgets reads data from three applications. Install the packages, and export
-`gnome-weather`'s GSettings schema:
-
-```nix
-{
-    home.packages = with pkgs; [
-        gnome-weather
-        gnome-clocks
-        gnome-calendar
-    ];
-
-    services.gnome.evolution-data-server.enable = true;
-
-    environment.sessionVariables.GSETTINGS_SCHEMA_DIR = [
-        "${pkgs.gnome-weather}/share/gsettings-schemas/gnome-weather-${pkgs.gnome-weather.version}/glib-2.0/schemas"
-    ];
-}
-```
-
-The variable is needed because neither Home Manager's `home.packages` nor NixOS puts
-package schemas on `XDG_DATA_DIRS`. Configuring NixOS itself, drop it and use
-`services.xserver.desktopManager.gnome.extraGSettingsOverridePackages` instead.
-
-`gnome-weather` also supplies the `GWeather` typelib that Gridgets imports. World clock
-cities are not read from a schema: Gridgets asks GNOME Shell for them over D-Bus, and
-GNOME Shell resolves the `gnome-clocks` schema itself, so only the weather schema has to
-be exported.
-
-Rebuild, log out and back in, then check:
-
-```bash
-command -v gnome-weather
-command -v gnome-clocks
-gsettings list-schemas | grep org.gnome.Weather
-```
-
-That should list `org.gnome.Weather`.
+To uninstall, remove Gridgets from the same Extensions page.
 
 ## Configuration
 
-Open the **Extensions** app, or Extension Manager, and click the gear icon next to
-Gridgets to change grid settings and style individual widgets.
-
-## Widget Thumbnails
-
-I am looking for a contributor to design the widget thumbnails. I would be very thankful
-for the help, and a few widgets still fall back to a plain placeholder. If you are willing
-to take it on, please open a pull request with the new thumbnails.
-
-- **Canvas: 1000 x 1000.** Every existing thumbnail uses this size, so keep it consistent.
-- **Format: SVG.** Any embedded screenshot should stay at or under 1000 px on its longest
-  edge.
-- Draw the widget as it really looks, and keep it readable in both light and dark themes.
-- Add it under `assets/thumbnails/<category>/<name>.svg` and open a pull request. I will
-  wire it into the store and the showcase.
+Click the gear icon next to Gridgets in **System Settings > Extensions**, or right-click a
+widget and choose **Gridgets Preferences...**.
 
 ## Links
 
@@ -222,5 +104,6 @@ to take it on, please open a pull request with the new thumbnails.
 - [Contributing guide](CONTRIBUTING.md) - read it before opening an issue or pull request.
 - [GPL-3.0 licence](LICENSE).
 
-Thanks to everyone who has contributed to Gridgets through code, bug reports and
+Thanks to [rebatnaath](https://github.com/rebatnaath) for creating Gridgets, and to
+everyone who has contributed to it through code, bug reports and
 suggestions.

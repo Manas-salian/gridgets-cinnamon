@@ -1,6 +1,6 @@
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
-import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import { onScreenUnlocked } from '../../compat/screenLock.js';
 import { connectTimerCleanup, createWidgetContainer, registerWidgetCleanup } from '../../shell/widgetUIUtils.js';
 import {
     REFRESH_INTERVAL_SECONDS,
@@ -316,10 +316,7 @@ export function createWeatherNode(widgetData, width, height, xPosition, yPositio
         });
     };
 
-    let screenShieldSignalId = 0;
-    if (Main.screenShield) {
-        screenShieldSignalId = Main.screenShield.connect('unlock', onUnlock);
-    }
+    const releaseScreenLock = onScreenUnlocked(onUnlock);
 
     // The settled variant is used because triggerWeatherFetch has already run above;
     // without it the immediate call would start a second request every time a widget
@@ -343,10 +340,7 @@ export function createWeatherNode(widgetData, width, height, xPosition, yPositio
         for (const signalId of [...(bgImageActor.backgroundSignalIds || []), ...(layout.backgroundSignalIds || [])]) {
             widgetNode.disconnect(signalId);
         }
-        if (screenShieldSignalId && Main.screenShield) {
-            Main.screenShield.disconnect(screenShieldSignalId);
-            screenShieldSignalId = 0;
-        }
+        releaseScreenLock();
         releaseConnectivity();
     });
 

@@ -3,7 +3,7 @@
  * `keepUnchanged` separates them, leaving an untouched node alone so a widget whose content
  * arrives over the network does not refetch on every unrelated settings change.
  */
-import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as Main from '../compat/main.js';
 import { resolveWidgetOverrides, readGlobalSettings } from '../utils/widgetUtils.js';
 import { createWidgetNode } from './widgetFactory.js';
 import { watchActorLifecycle } from '../utils/actorLifecycle.js';
@@ -48,6 +48,7 @@ function createAndAttachWidget(grid, widgetData, cellSize, cellTotalWidth, cellT
     node.gridOverlayCallback = toggleAllGridOverlays;
     grid._wireNode(node, widgetData);
     grid.add_child(node);
+    Main.trackInput(node);
     grid.widgetNodes.set(widgetData.id, node);
     grid._nodeConfigs.set(widgetData.id, JSON.stringify(widgetData));
 }

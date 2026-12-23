@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import Pango from 'gi://Pango';
@@ -122,14 +122,14 @@ export function createClipboardNode(config, width, height, xPosition, yPosition)
     let searchQuery = '';
 
     const contentBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
 
     const borderRadius = resolveWidgetCornerRadius(config);
     const headerBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: Clutter.ActorAlign.FILL,
         style: `padding: ${HEADER_PADDING_V_PX}px ${HEADER_PADDING_H_PX}px;`
             + `background-color: ${card};`
@@ -146,7 +146,7 @@ export function createClipboardNode(config, width, height, xPosition, yPosition)
     });
 
     const countPill = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         y_align: Clutter.ActorAlign.CENTER,
     });
     const countLabel = new St.Label({
@@ -199,7 +199,7 @@ export function createClipboardNode(config, width, height, xPosition, yPosition)
     contentBox.add_child(searchEntry);
 
     const itemContainer = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -212,7 +212,7 @@ export function createClipboardNode(config, width, height, xPosition, yPosition)
     scrollView.set_policy(St.PolicyType.NEVER, St.PolicyType.EXTERNAL);
     scrollView.set_child(itemContainer);
     const scrollArea = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -297,7 +297,7 @@ export function createClipboardNode(config, width, height, xPosition, yPosition)
             style: itemNormalStyle,
         });
         const row = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             x_expand: true,
             style: `spacing: ${px(ITEM_SPACING_PX)}px;`,
         });
@@ -314,7 +314,7 @@ export function createClipboardNode(config, width, height, xPosition, yPosition)
 
         const badgeSize = px(BADGE_SIZE_PX);
         const badge = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             y_align: Clutter.ActorAlign.CENTER,
             style: `background-color: ${cssColorToRgba(badgeColor, BADGE_TINT_ALPHA)};`
                 + `border-radius: ${px(BADGE_RADIUS_PX)}px;`
@@ -333,7 +333,7 @@ export function createClipboardNode(config, width, height, xPosition, yPosition)
         row.add_child(badge);
 
         const textColumn = new St.BoxLayout({
-            orientation: Clutter.Orientation.VERTICAL,
+            vertical: true,
             x_expand: true,
             y_align: Clutter.ActorAlign.CENTER,
         });

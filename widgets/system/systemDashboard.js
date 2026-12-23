@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import {
     resolveWidgetForegroundColor,
@@ -232,7 +232,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
 
     const createCard = () => {
         const cardActor = new St.BoxLayout({
-            orientation: Clutter.Orientation.VERTICAL,
+            vertical: true,
             x_expand: true,
             y_expand: true,
         });
@@ -248,7 +248,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
 
     const createValueRow = (align) => {
         const row = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             x_align: align,
         });
         bindGeometry(row, m => `spacing: ${m.valueRowSpacing}px;`);
@@ -283,7 +283,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
     };
 
     const contentBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -291,7 +291,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
 
     // ── Processor card ──────────────────────────────────────────────────────
     const processorCard = createCard();
-    const processorHeader = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
+    const processorHeader = new St.BoxLayout({ vertical: false, x_expand: true });
     const processorTitle = createTitle('Processor');
     processorTitle.x_expand = true;
     const processorBadge = new St.Label({ text: '--', y_align: Clutter.ActorAlign.CENTER });
@@ -339,7 +339,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
     gpuCard.add_child(gpuFooter);
 
     const memGpuRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
     });
@@ -349,7 +349,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
 
     // ── Disk card ───────────────────────────────────────────────────────────
     const diskCard = createCard();
-    const diskHeader = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
+    const diskHeader = new St.BoxLayout({ vertical: false, x_expand: true });
     const diskTitle = createTitle('Disk');
     diskTitle.x_expand = true;
     const diskValue = new St.Label({ text: '--' });
@@ -359,7 +359,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
 
     const diskBar = createProgressBar(PROGRESS_COLORS.disk);
 
-    const diskFooterRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
+    const diskFooterRow = new St.BoxLayout({ vertical: false, x_expand: true });
     const diskUsageFooter = new St.Label({ text: '--', x_expand: true, x_align: Clutter.ActorAlign.START });
     const diskSpeedFooter = new St.Label({ text: '--', x_align: Clutter.ActorAlign.END });
     bindRole('footer', diskUsageFooter);
@@ -372,7 +372,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
     diskCard.add_child(diskFooterRow);
 
     const rightColumn = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -381,7 +381,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
     rightColumn.add_child(diskCard);
 
     const topSection = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
     });
@@ -392,7 +392,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
     // ── Network card (Download / Upload) ────────────────────────────────────
     const networkCard = createCard();
     const networkRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
     });
@@ -400,7 +400,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
 
     const createNetworkColumn = (labelText, align) => {
         const column = new St.BoxLayout({
-            orientation: Clutter.Orientation.VERTICAL,
+            vertical: true,
             x_expand: true,
             y_expand: true,
         });
@@ -447,7 +447,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
     uptimeCard.add_child(uptimeFooter);
 
     const bottomRight = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
     });
     bindGeometry(bottomRight, m => `spacing: ${m.cardGap}px;`);
@@ -455,7 +455,7 @@ export function createSystemDashboardNode(config, width, height, xPosition, yPos
     bottomRight.add_child(uptimeCard);
 
     const bottomSection = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
     });
     bottomSection.add_child(networkCard);

@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import {
@@ -76,14 +76,14 @@ export function createMonthGrid({
     };
 
     const contentBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
     container.add_child(contentBox);
 
     const headerBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_align: Clutter.ActorAlign.CENTER,
         style: `spacing: ${HEADER_BOX_SPACING_PX}px;`,
@@ -99,7 +99,7 @@ export function createMonthGrid({
     contentBox.add_child(headerBox);
 
     const weekdaysRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
     });
     contentBox.add_child(weekdaysRow);
@@ -121,7 +121,7 @@ export function createMonthGrid({
     }
 
     const daysGrid = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         y_expand: true,
         x_expand: true,
     });
@@ -129,7 +129,7 @@ export function createMonthGrid({
 
     for (let row = 0; row < WEEKS_IN_GRID; row++) {
         const rowBox = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             y_expand: true,
             x_expand: true,
         });
@@ -148,7 +148,7 @@ export function createMonthGrid({
                 reactive: onSelectedDate !== null,
             });
             const cellBox = new St.BoxLayout({
-                orientation: Clutter.Orientation.VERTICAL,
+                vertical: true,
                 x_align: Clutter.ActorAlign.CENTER,
                 y_align: Clutter.ActorAlign.CENTER,
                 style: `spacing: ${DAY_CELL_SPACING_PX}px;`,
@@ -291,6 +291,9 @@ export function createMonthGrid({
 
         // The weekday labels are centred in their pinned columns, so the same offset
         // is mirrored onto the header, measured after their styles to get fresh metrics.
+        // Off the stage there is no theme to measure with; the first allocation runs this again.
+        if (!state.weekdaySlots[0].get_stage())
+            return;
         const [, firstWeekdayWidth] = state.weekdaySlots[0].get_preferred_width(-1);
         headerLabel.translation_x = Math.max(0, Math.floor((state.colWidth - firstWeekdayWidth) / 2));
     }

@@ -69,8 +69,9 @@ export function setWeatherIcon(iconActor, iconName) {
     // fallback chain has to be built by appending. Passing the array instead throws
     // "Expected type string for argument 'iconname' but got type Array", which on any
     // machine without gnome-weather installed would abandon the whole UI update.
-    const themedIcon = new Gio.ThemedIcon();
-    for (const themedName of iconNames)
+    const [firstName, ...fallbackNames] = iconNames;
+    const themedIcon = Gio.ThemedIcon.new(firstName);
+    for (const themedName of fallbackNames)
         themedIcon.append_name(themedName);
     iconActor.gicon = themedIcon;
 }

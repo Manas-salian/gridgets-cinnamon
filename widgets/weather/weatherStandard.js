@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import { createFallbackIcon, buildFontCss, LOCATION_UNAVAILABLE_TEXT, HIGH_LOW_LOADING_TEXT, WEATHER_LOADING_TEXT, buildWeatherTextStyle, initialScaleFor, WEATHER_METADATA_OPACITY } from './weatherCommon.js';
 import { TYPOGRAPHY_SIZE, TYPOGRAPHY_WEIGHT, createWidgetMetrics } from '../../utils/typography.js';
@@ -31,7 +31,7 @@ export function buildStandardLayout(layout, widgetData) {
     const flexSpacer = new St.Widget({ y_expand: true });
     layout.add_child(flexSpacer);
 
-    const conditionLayout = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
+    const conditionLayout = new St.BoxLayout({ vertical: false });
     uiElements.conditionIcon = new St.Icon({
         icon_name: createFallbackIcon(),
         icon_size: BASE_ICON_SIZE,

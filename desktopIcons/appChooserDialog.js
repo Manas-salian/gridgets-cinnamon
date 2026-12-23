@@ -1,9 +1,10 @@
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
-import St from 'gi://St';
-import { ModalDialog } from 'resource:///org/gnome/shell/ui/modalDialog.js';
+import St from '../compat/st.js';
+import { ModalDialog } from '../compat/modalDialog.js';
 import { TEXT_OPACITY, TYPOGRAPHY_WEIGHT } from '../utils/typography.js';
+import { DEFAULT_ACCENT_COLOR } from '../utils/widgetUtils.js';
 import { connectDoubleClick, connectShortClick } from '../utils/widgetInteractions.js';
 import { appMatchesFilter, groupAppsForFile, isDirectoryEntry } from './fileOperations.js';
 
@@ -39,27 +40,21 @@ const LIST_BACKGROUND = 'rgba(0, 0, 0, 0.22)';
 const LIST_BORDER = 'rgba(255, 255, 255, 0.10)';
 
 const ROW_BACKGROUND_HOVER = 'rgba(255, 255, 255, 0.07)';
-// A white wash, not an accent: -st-accent-bg-color is too close to the panel behind the
-// list for a selected row to read as different from it.
+// A plain wash, since Cinnamon themes expose no accent colour to a style string.
 const ROW_BACKGROUND_SELECTED = 'rgba(255, 255, 255, 0.20)';
 const ROW_BACKGROUND = 'transparent';
 const DISABLED_OPACITY = 0.45;
-
-// Stated rather than inherited: a label inside the scroll view inherits the foreground
-// colour and paints nothing.
-const LABEL_COLOUR = 'color: -st-foreground-color;';
 
 // St styles carry no opacity property, so a fade is the actor's own opacity. The accent
 // cannot be lightened in place, and a flat white wash would need the label to flip colour.
 const OPEN_HOVER_OPACITY = 0.8;
 const ROW_RADIUS_PX = 8;
-const LABEL_STYLE = `${LABEL_COLOUR} font-size: ${SUBTITLE_SIZE_PX}px;`;
+const LABEL_STYLE = `font-size: ${SUBTITLE_SIZE_PX}px;`;
 
 const rowStyle = (background, extra = '') =>
     `padding: ${ROW_PADDING_PX}px; border-radius: ${ROW_RADIUS_PX}px; background-color: ${background}; ${extra}`;
 
 const SECTION_HEADING_STYLE = [
-    LABEL_COLOUR,
     `font-size: ${SECTION_SIZE_PX}px;`,
     `font-weight: ${TYPOGRAPHY_WEIGHT.semibold};`,
     `opacity: ${TEXT_OPACITY.secondary};`,
@@ -175,7 +170,7 @@ export function showAppChooserDialog({ file, onChosen }) {
         style: `font-size: ${TITLE_SIZE_PX}px; font-weight: ${TYPOGRAPHY_WEIGHT.semibold};`,
     });
 
-    const openRestingStyle = `padding: ${BUTTON_PADDING_PX}; width: ${BUTTON_WIDTH_PX}px; border-radius: ${BUTTON_RADIUS_PX}px; background-color: -st-accent-color; color: -st-accent-fg-color;`;
+    const openRestingStyle = `padding: ${BUTTON_PADDING_PX}; width: ${BUTTON_WIDTH_PX}px; border-radius: ${BUTTON_RADIUS_PX}px; background-color: ${DEFAULT_ACCENT_COLOR}; color: #ffffff;`;
     const openButton = new St.Button({
         label: 'Open',
         y_align: Clutter.ActorAlign.CENTER,
@@ -227,7 +222,7 @@ export function showAppChooserDialog({ file, onChosen }) {
     const searchEntry = new St.Entry({
         hint_text: 'Type to filter',
         can_focus: true,
-        style: `${LABEL_COLOUR} background-color: ${SEARCH_BACKGROUND}; border: 1px solid ${SEARCH_BORDER}; border-radius: ${SEARCH_RADIUS_PX}px; padding: ${SEARCH_PADDING_PX}px;`,
+        style: `background-color: ${SEARCH_BACKGROUND}; border: 1px solid ${SEARCH_BORDER}; border-radius: ${SEARCH_RADIUS_PX}px; padding: ${SEARCH_PADDING_PX}px;`,
     });
     panel.add_child(searchEntry);
 

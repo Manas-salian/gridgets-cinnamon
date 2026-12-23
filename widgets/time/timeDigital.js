@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import {
@@ -240,7 +240,7 @@ export function createDigitalTimeNode(widgetData, width, height, xPosition, yPos
     widgetNode.add_child(tickCanvas);
 
     const textLayout = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         x_align: Clutter.ActorAlign.CENTER,

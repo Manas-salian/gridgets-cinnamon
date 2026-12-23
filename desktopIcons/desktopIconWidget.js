@@ -1,6 +1,6 @@
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
-import St from 'gi://St';
+import St from '../compat/st.js';
 import { WidgetActor, attachResponsiveScaler, registerWidgetCleanup } from '../shell/widgetUIUtils.js';
 import { isActorDestroyed, watchActorLifecycle } from '../utils/actorLifecycle.js';
 import { connectDoubleClick, openExternalUri } from '../utils/widgetInteractions.js';

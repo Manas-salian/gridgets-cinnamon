@@ -1,5 +1,6 @@
 import Gio from 'gi://Gio';
-import St from 'gi://St';
+import St from '../compat/st.js';
+import { readClipboardContent } from '../compat/clipboard.js';
 import { desktopDirectoryPath } from './desktopIcons.js';
 import { pasteUrisIntoDirectory } from './fileOperations.js';
 
@@ -16,7 +17,7 @@ const GNOME_COPIED_FILES_COPY = 'copy';
 // advertised alongside it, or a reader asking for it gets the "cut" line as a path.
 export function setClipboardFiles(uris, isCut) {
     // No trailing newline: gnome-copied-files is split on newlines and a trailing one
-    // reads as an empty line, which Nautilus refuses.
+    // reads as an empty line, which file managers refuse.
     const payload = [isCut ? GNOME_COPIED_FILES_CUT : GNOME_COPIED_FILES_COPY, ...uris].join('\n');
     St.Clipboard.get_default().set_content(
         St.ClipboardType.CLIPBOARD,
@@ -24,18 +25,14 @@ export function setClipboardFiles(uris, isCut) {
         new TextEncoder().encode(payload));
 }
 
-// St hands the callback a GBytes, which GJS maps straight to a Uint8Array, so there is
-// nothing to unwrap. The write above relies on the same mapping in the other direction.
 function decodeContent(content) {
     return new TextDecoder().decode(content);
 }
 
 function readClipboardUris(callback) {
-    const clipboard = St.Clipboard.get_default();
-
     // The GNOME format first, because that is what carries whether this was a cut. A bare
     // URI list from anywhere else still pastes, it just cannot say which it was.
-    clipboard.get_content(St.ClipboardType.CLIPBOARD, GNOME_COPIED_FILES_MIMETYPE, (_clipboard, copied) => {
+    readClipboardContent(GNOME_COPIED_FILES_MIMETYPE, copied => {
         if (copied !== null) {
             const lines = decodeContent(copied)
                 .split('\n')
@@ -46,7 +43,7 @@ function readClipboardUris(callback) {
             return;
         }
 
-        clipboard.get_content(St.ClipboardType.CLIPBOARD, URI_LIST_MIMETYPE, (_clipboard, uriList) => {
+        readClipboardContent(URI_LIST_MIMETYPE, uriList => {
             if (!uriList) {
                 callback([], false);
                 return;
@@ -70,7 +67,8 @@ function pasteIntoFolder(directory, callback) {
             callback(0, 'There are no files on the clipboard to paste.');
             return;
         }
-        callback(pasteUrisIntoDirectory(uris, shouldMove, directory));
+        const { pasted, failure } = pasteUrisIntoDirectory(uris, shouldMove, directory);
+        callback(pasted, failure);
     });
 }
 

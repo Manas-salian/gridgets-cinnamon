@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import Pango from 'gi://Pango';
@@ -212,19 +212,19 @@ export function createNotesNode(config, width, height, xPosition, yPosition) {
     const state = { notes: [], activeNoteId: null, deferredUpdateId: null };
 
     const contentBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
 
     const noteCard = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
 
     const headerBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
     });
 
@@ -261,7 +261,7 @@ export function createNotesNode(config, width, height, xPosition, yPosition) {
     scrollView.set_policy(St.PolicyType.NEVER, St.PolicyType.EXTERNAL);
 
     const scrollContent = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -314,14 +314,14 @@ export function createNotesNode(config, width, height, xPosition, yPosition) {
     scrollView.set_child(scrollContent);
 
     const scrollArea = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
     scrollArea.add_child(scrollView);
 
     const footerBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
     });
     const metaLabel = new St.Label({ x_expand: true, x_align: Clutter.ActorAlign.START });
@@ -334,7 +334,7 @@ export function createNotesNode(config, width, height, xPosition, yPosition) {
     noteCard.add_child(footerBox);
 
     const colorRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
     });
 
@@ -362,7 +362,7 @@ export function createNotesNode(config, width, height, xPosition, yPosition) {
     menuButton.connect('clicked', () => openPanel());
 
     const swatchBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         x_align: Clutter.ActorAlign.END,
         y_align: Clutter.ActorAlign.CENTER,
@@ -388,7 +388,7 @@ export function createNotesNode(config, width, height, xPosition, yPosition) {
 
     // The list rides on top of the card in the same BinLayout and slides in from the right.
     const menuPanel = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         reactive: true,
@@ -397,7 +397,7 @@ export function createNotesNode(config, width, height, xPosition, yPosition) {
     menuPanel.reactive = false;
 
     const panelHeader = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
     });
     const panelTitleLabel = new St.Label({
@@ -455,7 +455,7 @@ export function createNotesNode(config, width, height, xPosition, yPosition) {
     });
     noteListScroll.set_policy(St.PolicyType.NEVER, St.PolicyType.EXTERNAL);
     const noteListBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -775,7 +775,7 @@ export function createNotesNode(config, width, height, xPosition, yPosition) {
             style: normalStyle,
         });
         const row = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             x_expand: true,
             style: `spacing: ${metrics.panelSpacing}px;`,
         });
@@ -808,7 +808,7 @@ export function createNotesNode(config, width, height, xPosition, yPosition) {
         row.add_child(tile);
 
         const textColumn = new St.BoxLayout({
-            orientation: Clutter.Orientation.VERTICAL,
+            vertical: true,
             x_expand: true,
             y_align: Clutter.ActorAlign.CENTER,
         });

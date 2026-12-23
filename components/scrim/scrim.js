@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 
 // St parses its own gradient properties, not a CSS linear-gradient(), which it drops

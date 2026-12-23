@@ -2,9 +2,9 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import { desktopDirectoryPath } from './desktopIcons.js';
 
-const FILE_MANAGER = 'nautilus';
+const FILE_MANAGER = 'nemo';
 
-// Terminals, GNOME's first, since this is a GNOME extension. Each one names its
+// Terminals, Linux Mint's default first. Each one names its
 // "start in this folder" argument differently, so the form is carried with the program
 // rather than assumed.
 //
@@ -178,10 +178,9 @@ export function showInFileManager(file) {
         console.error(`Gridgets: ${FILE_MANAGER} is not installed, so ${file.get_uri()} cannot be shown in a folder`);
         return false;
     }
-    // --select is how Files is told which entry to highlight. Without it the folder opens
-    // with the file somewhere in it, and the point of the item was to point at the file.
+    // Given a file rather than a folder, Nemo opens its folder with the file selected.
     return runCommand(
-        `${FILE_MANAGER} --select ${GLib.shell_quote(file.get_uri())}`,
+        `${FILE_MANAGER} ${GLib.shell_quote(file.get_uri())}`,
         `Open ${file.get_basename()} in Files`);
 }
 
@@ -352,7 +351,7 @@ export function launchTerminalFor(file) {
             continue;
         const tabArgument = candidate.tabbed ? ['--tab'] : [];
         const commandline = [candidate.program, ...tabArgument, ...candidate.build(directoryPath)].join(' ');
-        if (runCommand(commandline, 'Console'))
+        if (runCommand(commandline, 'Terminal'))
             return true;
     }
 

@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import Clutter from 'gi://Clutter';
@@ -82,14 +82,14 @@ export function createTodoNode(config, width, height, xPosition, yPosition) {
     const state = { entryVisible: false };
 
     const mainBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
     });
     container.add_child(mainBox);
 
     const leftColumn = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
     });
     mainBox.add_child(leftColumn);
 
@@ -101,7 +101,7 @@ export function createTodoNode(config, width, height, xPosition, yPosition) {
     });
 
     const counterRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         style: `margin-top: ${COUNTER_ROW_MARGIN_TOP_PX}px; spacing: ${COUNTER_ROW_SPACING_PX}px;`,
     });
 
@@ -139,7 +139,7 @@ export function createTodoNode(config, width, height, xPosition, yPosition) {
     attachButtonFeedback(addButton);
 
     const rightColumn = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         style: `spacing: ${COUNTER_ROW_SPACING_PX}px; padding-left: ${TASK_ROW_PADDING_H_PX}px;`,
@@ -155,14 +155,14 @@ export function createTodoNode(config, width, height, xPosition, yPosition) {
     rightColumn.add_child(scrollView);
 
     const taskList = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         style: `spacing: ${TASK_LIST_SPACING_PX}px;`,
     });
     scrollView.set_child(taskList);
 
     const entryRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         style: rowBackgroundStyle + ` border-radius: ${resolveChildCornerRadius(TASK_ROW_RADIUS_PX, scale)}px;`
             + `padding: ${TASK_ROW_PADDING_V_PX - ENTRY_ROW_PADDING_V_REDUCTION_PX}px ${TASK_ROW_PADDING_H_PX}px;`,
@@ -213,7 +213,7 @@ export function createTodoNode(config, width, height, xPosition, yPosition) {
         const checkboxSize = px(CHECKBOX_SIZE_PX);
 
         const row = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             x_expand: true,
             style: rowBackgroundStyle + ` border-radius: ${resolveChildCornerRadius(TASK_ROW_RADIUS_PX, scale)}px;`
                 + `padding: ${px(TASK_ROW_PADDING_V_PX)}px ${px(TASK_ROW_PADDING_H_PX)}px;`

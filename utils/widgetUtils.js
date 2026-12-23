@@ -145,7 +145,7 @@ export function readGlobalSettings(settings, interfaceSettings = null) {
     const themePreset = findThemePreset(currentTheme);
     let schemeSurfaces = null;
     if (currentTheme === 'adwaita' && interfaceSettings) {
-        schemeSurfaces = resolveSystemSchemeColors(interfaceSettings.get_string('color-scheme'));
+        schemeSurfaces = resolveSystemSchemeColors(resolveSystemColorScheme(interfaceSettings));
         if (schemeSurfaces) {
             globalBgColor = schemeSurfaces.bg;
             globalFgColor = schemeSurfaces.fg;
@@ -198,6 +198,25 @@ export function readGlobalSettings(settings, interfaceSettings = null) {
 }
 
 /** Returns Adwaita surface colors for a GNOME color-scheme value, or null for unknown schemes. */
+const PORTAL_SCHEMA_ID = 'org.x.apps.portal';
+let portalSettings = null;
+
+/** The settings Cinnamon's Themes page writes, or null where the schema is not installed. */
+export function openPortalSettings() {
+    if (!portalSettings) {
+        const schema = Gio.SettingsSchemaSource.get_default().lookup(PORTAL_SCHEMA_ID, true);
+        if (schema?.has_key('color-scheme'))
+            portalSettings = new Gio.Settings({ settings_schema: schema });
+    }
+    return portalSettings;
+}
+
+/** Cinnamon keeps the light or dark preference in its own schema, not in GNOME's. */
+function resolveSystemColorScheme(interfaceSettings) {
+    const scheme = openPortalSettings()?.get_string('color-scheme');
+    return scheme && scheme !== 'default' ? scheme : interfaceSettings.get_string('color-scheme');
+}
+
 export function resolveSystemSchemeColors(colorScheme) {
     switch (colorScheme) {
         case 'prefer-dark': {

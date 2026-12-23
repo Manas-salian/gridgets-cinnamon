@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import { createCaptionOverlay, registerWidgetCleanup } from '../../shell/widgetUIUtils.js';

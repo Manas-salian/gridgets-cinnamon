@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import { resolveExplicitFontFamily, resolveWidgetSurfaces, resolveWidgetCornerRadius } from '../../utils/widgetUtils.js';
 import { buildControlsColumn, updateControlButtonScaling } from './controls.js';
@@ -33,7 +33,7 @@ export function buildLargeLayout(config, state, width) {
     const halfWidth = Math.floor(width / 2);
 
     const splitContainer = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
         style: `background-color: ${panelColor}; border-radius: ${cornerRadius}px;`,
@@ -48,7 +48,7 @@ export function buildLargeLayout(config, state, width) {
     state.backgroundLayer = imagePanel;
 
     const infoPanel = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: false,
         y_expand: true,
         width: halfWidth,
@@ -57,7 +57,7 @@ export function buildLargeLayout(config, state, width) {
     });
 
     const labelsSection = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         y_align: Clutter.ActorAlign.CENTER,

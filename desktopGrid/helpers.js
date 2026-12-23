@@ -1,5 +1,4 @@
-import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import { DEFAULT_PANEL_HEIGHT_PX } from './constants.js';
+import * as Main from '../compat/main.js';
 
 export function getWidgetsForMonitor(widgets, effectiveMonitorIndex, isEachMode = false) {
     if (effectiveMonitorIndex === null || effectiveMonitorIndex === undefined) return widgets;
@@ -22,14 +21,6 @@ export function getWidgetsForMonitor(widgets, effectiveMonitorIndex, isEachMode 
         }
         return true;
     });
-}
-
-export function getPanelHeight() {
-    if (Main.panel.height > 0)
-        return Main.panel.height;
-    if (Main.layoutManager.panelBox.height > 0)
-        return Main.layoutManager.panelBox.height;
-    return DEFAULT_PANEL_HEIGHT_PX;
 }
 
 function resolveMonitorIndex(targetMonitorIndex, settings) {
@@ -66,7 +57,7 @@ export function getTargetMonitor(targetMonitorIndex, settings) {
     const index = resolveMonitorIndex(targetMonitorIndex, settings);
     if (index === null) return null;
 
-    return { geom: global.display.get_monitor_geometry(index), index };
+    return { geom: Main.getWorkArea(index), index };
 }
 
 export function getEffectiveMonitorIndex(targetMonitorIndex, settings) {

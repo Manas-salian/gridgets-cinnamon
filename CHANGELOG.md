@@ -6,6 +6,18 @@ All notable changes to Gridgets are recorded here.
 
 Since `v0.9.5-beta`.
 
+### Cinnamon port
+
+Gridgets now runs on Cinnamon instead of GNOME Shell. The code that talks to the desktop is
+in `compat/`. The settings schema is now `org.cinnamon.extensions.gridgets`, so settings
+from the GNOME version are not carried over.
+
+- The grid fits around panels on any edge of the screen.
+- Light and dark follow the preference set on Cinnamon's Themes page.
+- Files, terminals and settings open in Nemo, GNOME Terminal and Cinnamon's System Settings.
+- Fixed: pasting files onto the desktop reported "Nothing pasted" after it had worked.
+- Fixed: the Feed widget ignored smooth scrolling.
+
 ### Breaking changes
 
 Read these before upgrading. Some of them change saved settings, or the size a widget

@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import {
     TYPOGRAPHY_SIZE,
@@ -50,7 +50,7 @@ export function createOfflineNotice({ fontCss = '', textColor = '', scale = 1 } 
     });
 
     const actor = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         x_align: Clutter.ActorAlign.CENTER,

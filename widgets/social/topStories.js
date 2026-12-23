@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Gio from 'gi://Gio';
 import Clutter from 'gi://Clutter';
 import Pango from 'gi://Pango';
@@ -103,7 +103,7 @@ export function createTopStoriesNode(config, width, height, xPosition, yPosition
     let px = createWidgetMetrics(scale).px;
 
     const rootBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -120,7 +120,7 @@ export function createTopStoriesNode(config, width, height, xPosition, yPosition
         y_align: Clutter.ActorAlign.CENTER,
     });
     const headerBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
     });
     headerBox.add_child(headerLabel);
@@ -128,7 +128,7 @@ export function createTopStoriesNode(config, width, height, xPosition, yPosition
     rootBox.add_child(headerBox);
 
     const cardList = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -143,7 +143,7 @@ export function createTopStoriesNode(config, width, height, xPosition, yPosition
     const emptyState = createOfflineNotice({ fontCss, textColor, scale });
     emptyState.actor.hide();
     const scrollArea = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
@@ -159,7 +159,7 @@ export function createTopStoriesNode(config, width, height, xPosition, yPosition
             timeLabel.clutter_text.ellipsize = Pango.EllipsizeMode.END;
 
             const metaBox = new St.BoxLayout({
-                orientation: Clutter.Orientation.HORIZONTAL,
+                vertical: false,
                 x_expand: true,
             });
             metaBox.add_child(sourceLabel);
@@ -198,7 +198,7 @@ export function createTopStoriesNode(config, width, height, xPosition, yPosition
             thumbnailBox.add_child(monogramLabel);
 
             const textColumn = new St.BoxLayout({
-                orientation: Clutter.Orientation.VERTICAL,
+                vertical: true,
                 x_expand: true,
                 y_expand: true,
                 y_align: Clutter.ActorAlign.CENTER,
@@ -209,7 +209,7 @@ export function createTopStoriesNode(config, width, height, xPosition, yPosition
             // Reactive so the press is picked here rather than falling through to the
             // widget container, which only knows how to start a drag.
             const card = new St.BoxLayout({
-                orientation: Clutter.Orientation.HORIZONTAL,
+                vertical: false,
                 x_expand: true,
                 reactive: true,
             });
@@ -332,7 +332,7 @@ export function createTopStoriesNode(config, width, height, xPosition, yPosition
         return `width: ${sizePx}px; height: ${sizePx}px; border-radius: ${radiusPx}px;`
             + (uri
                 ? ` background-image: url("${uri}");`
-                    + ' background-size: cover; background-position: center;'
+                    + ' background-size: cover;'
                 : '');
     }
 

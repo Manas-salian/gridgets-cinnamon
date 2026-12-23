@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import GLib from 'gi://GLib';
 import Clutter from 'gi://Clutter';
 import { resolveExplicitFontFamily, resolveWidgetForegroundColor, resolveWidgetSurfaces, resolveChildCornerRadius, DEFAULT_CHILD_CORNER_RADIUS_PX, MOOD_LEVELS } from '../../utils/widgetUtils.js';
@@ -63,14 +63,14 @@ export function createMoodNode(config, width, height, xPosition, yPosition) {
     const state = { dateKeys: buildTrailingDateKeys(), moodButtons: [] };
 
     const mainBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
     });
     container.add_child(mainBox);
 
     const actionPanel = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
     });
     mainBox.add_child(actionPanel);
 
@@ -86,7 +86,7 @@ export function createMoodNode(config, width, height, xPosition, yPosition) {
     actionPanel.add_child(new St.Widget({ y_expand: true }));
 
     const faceRow = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_align: Clutter.ActorAlign.FILL,
     });
     actionPanel.add_child(faceRow);
@@ -107,7 +107,7 @@ export function createMoodNode(config, width, height, xPosition, yPosition) {
     }
 
     const historyPanel = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         x_align: Clutter.ActorAlign.CENTER,

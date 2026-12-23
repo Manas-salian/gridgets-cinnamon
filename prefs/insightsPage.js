@@ -564,7 +564,7 @@ function buildExportDialog(parentWindow, title, defaultFilename, jsonString) {
 export function buildInsightsPage(settings) {
     const page = new Adw.PreferencesPage({
         title: 'Insights',
-        icon_name: 'org.gnome.Extensions-symbolic',
+        icon_name: 'view-list-symbolic',
     });
     addPageStylesheet(page, CSS_DATA);
 

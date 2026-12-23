@@ -1,7 +1,7 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
-import Shell from 'gi://Shell';
-import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import Cinnamon from 'gi://Cinnamon';
+import * as Main from '../../compat/main.js';
 import {
     resolveWidgetForegroundColor,
     resolveExplicitFontFamily,
@@ -79,7 +79,7 @@ export function createAppLauncherNode(config, width, height, xPosition, yPositio
     const { cols, rows } = computeGridLayout(apps.length);
 
     const outerBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         x_align: Clutter.ActorAlign.FILL,
@@ -88,7 +88,7 @@ export function createAppLauncherNode(config, width, height, xPosition, yPositio
     });
 
     const grid = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
         x_align: Clutter.ActorAlign.FILL,
@@ -104,11 +104,11 @@ export function createAppLauncherNode(config, width, height, xPosition, yPositio
     const launchApp = cell => {
         if (isActorDestroyed(container)) return;
 
-        // Shell.App.activate() is what AppDisplay.AppIcon uses: it launches the app
+        // Cinnamon.App.activate() is what AppDisplay.AppIcon uses: it launches the app
         // when it is stopped and raises its existing window when it is running.
         // GDesktopAppInfo.launch() would spawn a second instance instead, and a null
         // launch context means no startup notification.
-        const app = Shell.AppSystem.get_default().lookup_app(cell.appId);
+        const app = Cinnamon.AppSystem.get_default().lookup_app(cell.appId);
         if (app) {
             app.activate();
             return;
@@ -131,7 +131,7 @@ export function createAppLauncherNode(config, width, height, xPosition, yPositio
 
     for (let rowIndex = 0; rowIndex < rows; rowIndex++) {
         const rowBox = new St.BoxLayout({
-            orientation: Clutter.Orientation.HORIZONTAL,
+            vertical: false,
             x_expand: true,
             y_expand: true,
             x_align: Clutter.ActorAlign.FILL,
@@ -158,7 +158,7 @@ export function createAppLauncherNode(config, width, height, xPosition, yPositio
             });
 
             const cellBox = new St.BoxLayout({
-                orientation: Clutter.Orientation.VERTICAL,
+                vertical: true,
                 x_align: Clutter.ActorAlign.CENTER,
                 y_align: Clutter.ActorAlign.CENTER,
             });

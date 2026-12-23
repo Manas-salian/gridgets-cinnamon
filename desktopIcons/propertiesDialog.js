@@ -1,8 +1,8 @@
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
-import St from 'gi://St';
-import { ModalDialog } from 'resource:///org/gnome/shell/ui/modalDialog.js';
+import St from '../compat/st.js';
+import { ModalDialog } from '../compat/modalDialog.js';
 import { TEXT_OPACITY, TYPOGRAPHY_WEIGHT } from '../utils/typography.js';
 import { showInFileManager } from './fileOperations.js';
 
@@ -87,7 +87,7 @@ function describeEntry(file, fileInfo) {
 function createSeparator() {
     return new St.Widget({
         height: SEPARATOR_THICKNESS_PX,
-        style: `height: ${SEPARATOR_THICKNESS_PX}px; background-color: -st-border-color;`,
+        style: `height: ${SEPARATOR_THICKNESS_PX}px; background-color: rgba(128, 128, 128, 0.4);`,
     });
 }
 

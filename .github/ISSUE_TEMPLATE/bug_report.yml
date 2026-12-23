@@ -8,11 +8,11 @@ body:
       value: |
         Thanks for reporting a bug! Please fill out the sections below.
   - type: input
-    id: gnome-version
+    id: cinnamon-version
     attributes:
-      label: GNOME Shell Version
-      description: Run `gnome-shell --version` in terminal
-      placeholder: e.g., 50.4
+      label: Cinnamon Version
+      description: Run `cinnamon --version` in terminal
+      placeholder: e.g., 6.8.7
     validations:
       required: true
   - type: input
@@ -20,7 +20,7 @@ body:
     attributes:
       label: Distribution
       description: Run `cat /etc/os-release` in terminal
-      placeholder: e.g., Fedora 43, Arch Linux, NixOS 25.11, Ubuntu 25.10
+      placeholder: e.g., Linux Mint 23
     validations:
       required: true
   - type: dropdown
@@ -29,9 +29,7 @@ body:
       label: Installation Method
       description: How did you install Gridgets? (see README)
       options:
-        - Option A: From GitHub Releases (.zip)
-        - Option B: Manual directory copy from source
-        - Option C: Build zip package (gnome-extensions pack)
+        - install.sh from a source checkout
         - Other / Not sure
     validations:
       required: true

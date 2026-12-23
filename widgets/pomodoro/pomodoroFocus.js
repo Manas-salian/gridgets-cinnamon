@@ -1,4 +1,4 @@
-import St from 'gi://St';
+import St from '../../compat/st.js';
 import Clutter from 'gi://Clutter';
 import { resolveExplicitFontFamily, resolveTextOnAccentColor, resolveWidgetColors, resolveChildCornerRadius, DEFAULT_CHILD_CORNER_RADIUS_PX, resolveAccentColor } from '../../utils/widgetUtils.js';
 import { drawCircularArc, createWidgetContainer, connectTimerCleanup, attachButtonFeedback, attachResponsiveScaler } from '../../shell/widgetUIUtils.js';
@@ -61,7 +61,7 @@ export function createPomodoroFocusNode(config, width, height, xPosition, yPosit
     const state = timer.state;
 
     const mainBox = new St.BoxLayout({
-        orientation: Clutter.Orientation.HORIZONTAL,
+        vertical: false,
         x_expand: true,
         y_expand: true,
         style: `spacing: ${MAIN_BOX_SPACING_PX}px;`,
@@ -83,7 +83,7 @@ export function createPomodoroFocusNode(config, width, height, xPosition, yPosit
         ctx.$dispose();
     });
     const gaugeOverlay = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_align: Clutter.ActorAlign.CENTER,
         y_align: Clutter.ActorAlign.CENTER,
     });
@@ -103,7 +103,7 @@ export function createPomodoroFocusNode(config, width, height, xPosition, yPosit
     mainBox.add_child(gaugeWrap);
 
     const controlsColumn = new St.BoxLayout({
-        orientation: Clutter.Orientation.VERTICAL,
+        vertical: true,
         x_expand: true,
         y_expand: true,
     });
